@@ -1,0 +1,110 @@
+:root {
+  color-scheme: dark;
+  --bg: #14110e;
+  --bg-panel: #1c1712;
+  --ink: #fff4e6;
+  --muted: #c8b8a2;
+  --line: #3a3128;
+  --accent: #e8a54b;
+  font-family: "Source Sans 3", "Segoe UI", sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  min-height: 100%;
+  background: radial-gradient(circle at top, #2a2118, var(--bg) 42%);
+  color: var(--ink);
+}
+
+.page {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 3rem 1.5rem 4rem;
+}
+
+.hero h1 {
+  font-family: "Iowan Old Style", "Palatino Linotype", Palatino, serif;
+  font-size: clamp(2rem, 5vw, 3.2rem);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  margin: 0.2rem 0 0.8rem;
+}
+
+.eyebrow {
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  font-size: 0.75rem;
+  color: var(--accent);
+  margin: 0;
+}
+
+.lede,
+.source,
+.banner {
+  color: var(--muted);
+  line-height: 1.5;
+  max-width: 38rem;
+}
+
+.grid {
+  display: grid;
+  gap: 1.25rem;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  margin-top: 1.5rem;
+}
+
+.panel {
+  background: var(--bg-panel);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 1.1rem 1.2rem 1.3rem;
+}
+
+.panel h2 {
+  font-size: 1rem;
+  font-weight: 600;
+  margin: 0 0 1rem;
+}
+
+.streak-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.streak-table th,
+.streak-table td {
+  text-align: left;
+  padding: 0.7rem 0.2rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.streak-table th {
+  color: var(--muted);
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.streak-table tr:last-child td {
+  border-bottom: none;
+}
+
+.chart-frame {
+  width: 100%;
+}
+
+.banner.error {
+  color: #ffb4a8;
+}
+
+.source {
+  margin-top: 1.5rem;
+  font-size: 0.95rem;
+}

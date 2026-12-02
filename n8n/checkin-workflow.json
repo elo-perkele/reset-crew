@@ -1,0 +1,201 @@
+{
+  "name": "Reset Crew Check-in",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## Reset Crew check-in\n\nImport this workflow, then replace the placeholders:\n\n1. **Webhook** — copy the Production URL into `apps/bot/.env` as `N8N_WEBHOOK_URL`.\n2. **Google Sheets** — connect a Google account, set `YOUR_GOOGLE_SHEET_ID`, and use a tab named `Checkins` with columns `user`, `habit`, `date`, `note`.\n3. **Discord webhook** — set `YOUR_DISCORD_WEBHOOK_URL` on the HTTP Request node (a channel webhook, not the bot token).\n\nLater you can swap Sheets for NocoDB or Grist, and replace the message prep node with real streak math using `@reset-crew/shared`.",
+        "height": 420,
+        "width": 380,
+        "color": 5
+      },
+      "id": "note-setup",
+      "name": "Setup notes",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [0, 140]
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "reset-crew-checkin",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "id": "webhook-checkin",
+      "name": "Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [460, 300],
+      "webhookId": "replace-with-n8n-webhook-id",
+      "notes": "Placeholder path. Use the URL n8n shows after you activate the workflow."
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "YOUR_GOOGLE_SHEET_ID",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "Checkins",
+          "mode": "name"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "user": "={{ ($json.body ?? $json).user }}",
+            "habit": "={{ ($json.body ?? $json).habit }}",
+            "date": "={{ ($json.body ?? $json).date }}",
+            "note": "={{ ($json.body ?? $json).note ?? '' }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "user",
+              "displayName": "user",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "habit",
+              "displayName": "habit",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "date",
+              "displayName": "date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "note",
+              "displayName": "note",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "sheets-append",
+      "name": "Append to Google Sheets",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [700, 300],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "YOUR_GOOGLE_SHEETS_CREDENTIAL_ID",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "// Placeholder: later, read recent sheet rows and compute streaks\n// with @reset-crew/shared computeStreaks(). For now, confirm the check-in.\nconst raw = $('Webhook').item.json;\nconst checkin = raw.body ?? raw;\nconst message = `${checkin.user} checked in: ${checkin.habit} on ${checkin.date}.`;\nreturn [{ json: { ...checkin, days: null, message } }];"
+      },
+      "id": "prepare-message",
+      "name": "Prepare Discord message",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [940, 300]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "YOUR_DISCORD_WEBHOOK_URL",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ content: $json.message }) }}",
+        "options": {}
+      },
+      "id": "discord-webhook",
+      "name": "Post to Discord webhook",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [1180, 300],
+      "notes": "Replace YOUR_DISCORD_WEBHOOK_URL with a Discord channel webhook URL."
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ ok: true, user: $('Prepare Discord message').item.json.user, habit: $('Prepare Discord message').item.json.habit, date: $('Prepare Discord message').item.json.date }) }}",
+        "options": {}
+      },
+      "id": "respond",
+      "name": "Respond to Webhook",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [1420, 300]
+    }
+  ],
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Append to Google Sheets",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Append to Google Sheets": {
+      "main": [
+        [
+          {
+            "node": "Prepare Discord message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prepare Discord message": {
+      "main": [
+        [
+          {
+            "node": "Post to Discord webhook",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Post to Discord webhook": {
+      "main": [
+        [
+          {
+            "node": "Respond to Webhook",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "staticData": null,
+  "meta": {
+    "templateCredsSetupCompleted": false
+  },
+  "tags": []
+}

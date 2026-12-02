@@ -1,0 +1,36 @@
+name: Bug
+description: Something is broken in the bot, dashboard, schemas, or workflow.
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: Thanks for the report. Please do not include tokens, webhook URLs, or anyone's personal health details.
+  - type: textarea
+    id: expected
+    attributes:
+      label: What should happen
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: What actually happens
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+    validations:
+      required: true
+  - type: input
+    id: area
+    attributes:
+      label: Area
+      placeholder: bot, dashboard, shared, n8n, web-components, CI
+  - type: input
+    id: env
+    attributes:
+      label: Environment
+      placeholder: Node version, pnpm version, Codespaces or local
