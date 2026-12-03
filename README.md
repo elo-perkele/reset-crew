@@ -1,6 +1,6 @@
-# Reset Crew
+# Reset Crew (inner circle of Discord Server "772 Hackers & Hustlers")
 
-Starter monorepo for a small Discord-based team (roommates and startup interns) running a 7-week **Energy, Strength & Reset** habit guide.
+Starter monorepo for a small Discord-based team (founding team members) running a 7-week **Energy, Strength & Reset** habit guide.
 
 A `/checkin` slash command on a [discord.js](https://discord.js.org) bot posts each log to an [n8n](https://n8n.io) workflow. n8n appends the row to a tracker (Google Sheets first; NocoDB or Grist later) and posts streak updates back to Discord. A React + TypeScript dashboard reads the tracker and shows streaks.
 
