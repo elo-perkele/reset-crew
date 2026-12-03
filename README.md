@@ -6,6 +6,10 @@ A `/checkin` slash command on a [discord.js](https://discord.js.org) bot posts e
 
 > **This habit plan is optional.** Nobody on the crew is required to follow it. Supplements mentioned in the guide are a personal choice and should be discussed with a doctor. A health plan shared by a founder or roommate should never feel like a condition of work or housing.
 
+## Join the crew on Discord
+
+The crew hangs out in **772 Hackers & Hustlers**: [join the server](https://discord.gg/4NjRQEdFX).
+
 ## Architecture
 
 ```mermaid

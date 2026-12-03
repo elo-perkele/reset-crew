@@ -2,6 +2,10 @@
 
 Thanks for helping with Reset Crew. The habit guide itself is opt-in; contributions here are about the shared tools, not about policing anyone's routine.
 
+## Join the crew on Discord
+
+Chat and coordination happen in **772 Hackers & Hustlers**: [join the server](https://discord.gg/4NjRQEdFX).
+
 ## Workflow
 
 1. Create a branch from `main`, named like `feat/...`, `fix/...`, or `docs/...`.
