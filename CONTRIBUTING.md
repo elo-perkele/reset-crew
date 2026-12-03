@@ -23,7 +23,7 @@ Do not commit secrets, `.env` files, or personal health data. Use the placeholde
 - `apps/dashboard` — Vite + React UI
 - `packages/web-components` — Lit `<streak-badge>`
 - `n8n/` — importable workflow skeleton
-- `docs/` — SysML model
+- `docs/` — SysML model and [Discord bot setup](docs/discord-bot-setup.md)
 
 ## Local commands
 
@@ -32,6 +32,7 @@ pnpm install
 pnpm test
 pnpm typecheck
 pnpm dev:dashboard
+pnpm deploy:bot-commands
 pnpm dev:bot
 ```
 

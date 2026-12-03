@@ -1,16 +1,10 @@
 import { config } from "dotenv";
-import {
-  Client,
-  Events,
-  GatewayIntentBits,
-  REST,
-  Routes,
-} from "discord.js";
+import { Client, Events, GatewayIntentBits } from "discord.js";
 import * as path from "node:path";
 import { fileURLToPath } from "node:url";
 import { handleCheckin } from "./checkin";
-import { checkinCommand } from "./command";
 import { loadEnv } from "./env";
+import { registerGuildCommands } from "./register";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 config({ path: path.resolve(here, "../.env") });
@@ -20,11 +14,7 @@ const env = loadEnv();
 const client = new Client({ intents: [GatewayIntentBits.Guilds] });
 
 client.once(Events.ClientReady, async (readyClient) => {
-  const rest = new REST({ version: "10" }).setToken(env.DISCORD_TOKEN);
-  await rest.put(
-    Routes.applicationGuildCommands(env.DISCORD_CLIENT_ID, env.DISCORD_GUILD_ID),
-    { body: [checkinCommand.toJSON()] },
-  );
+  await registerGuildCommands(env);
   console.log(`Logged in as ${readyClient.user.tag}. /checkin registered.`);
 });
 

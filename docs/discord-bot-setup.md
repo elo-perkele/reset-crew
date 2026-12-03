@@ -1,0 +1,83 @@
+# Set up the check-in bot in 772 Hackers & Hustlers
+
+This walkthrough creates a Discord app, invites the bot into **[772 Hackers & Hustlers](https://discord.gg/4NjRQEdFX)**, and registers the `/checkin` slash command. Tokens stay in a local `.env` file and are never committed.
+
+You need Node 20+, pnpm, and a Discord account that can add bots to that server (owner or a role with **Manage Server**).
+
+## 1. Create the application
+
+1. Open the [Discord Developer Portal](https://discord.com/developers/applications) and click **New Application**.
+2. Name it something like `Reset Crew Check-in`, accept the terms, and create it.
+
+## 2. Add a bot and copy the token
+
+1. Open the **Bot** tab and click **Reset Token** (or **Reset Token** after the bot user is created) to reveal a token.
+2. Copy the token into a password manager or a scratch note. This value goes only in `apps/bot/.env`. Never paste it into the repo, a chat, or a screenshot.
+3. Under **Privileged Gateway Intents**, you can leave Message Content, Server Members, and Presence off. The bot only needs the default Guilds intent.
+
+## 3. Copy the Application ID
+
+On the **General Information** tab, copy the **Application ID**. This is `DISCORD_CLIENT_ID`.
+
+## 4. Copy the 772 Hackers & Hustlers server ID
+
+1. In the Discord desktop or web app, open **User Settings → Advanced** and turn on **Developer Mode**.
+2. Right-click the **772 Hackers & Hustlers** server icon (or its name) and choose **Copy Server ID**. This is `DISCORD_GUILD_ID`.
+
+## 5. Invite the bot to the server
+
+Build this URL, replacing `CLIENT_ID` with your Application ID:
+
+```
+https://discord.com/oauth2/authorize?client_id=CLIENT_ID&permissions=2147502080&scope=bot%20applications.commands
+```
+
+The scopes are `bot` and `applications.commands`. The permission integer `2147502080` is **Send Messages**, **Embed Links**, and **Use Slash Commands** only.
+
+Open the URL while logged into Discord, pick **772 Hackers & Hustlers**, authorize, and confirm the bot appears in the member list.
+
+## 6. Fill in `apps/bot/.env`
+
+From the repo root:
+
+```bash
+cp apps/bot/.env.example apps/bot/.env
+```
+
+Edit `apps/bot/.env` (it is gitignored):
+
+```
+DISCORD_TOKEN=your-discord-bot-token
+DISCORD_CLIENT_ID=your-discord-application-id
+DISCORD_GUILD_ID=your-discord-server-id
+N8N_WEBHOOK_URL=https://your-n8n.example/webhook/reset-crew-checkin
+```
+
+`N8N_WEBHOOK_URL` must be a valid `https://` URL because the bot validates it at startup. If the n8n workflow is not ready yet, use a temporary request bin or any placeholder URL you control. Check-ins will fail until a real webhook is in place; command registration still works.
+
+## 7. Register `/checkin` and run the bot
+
+From the repo root, after `pnpm install`:
+
+```bash
+pnpm deploy:bot-commands
+pnpm dev:bot
+```
+
+`pnpm deploy:bot-commands` runs `tsx src/deploy-commands.ts` in `apps/bot` and registers `/checkin` on the guild. The bot also re-registers the command when it starts, so you can skip the deploy script and only run `pnpm dev:bot` if you prefer.
+
+In Discord, type `/checkin`. You should see habit choices: `sunlight`, `protein-breakfast`, `walk`, `lift`, and `lights-out`, plus an optional note.
+
+If `/checkin` does not appear, wait a minute, then try restarting the Discord client. Confirm the Application ID and guild ID in `.env` match the app you invited, and that you authorized the `applications.commands` scope.
+
+## Useful commands
+
+| Command | What it does |
+| --- | --- |
+| `pnpm deploy:bot-commands` | Register `/checkin` without starting the bot |
+| `pnpm dev:bot` | Start the bot with file watching (`tsx watch src/index.ts`) |
+| `pnpm --filter @reset-crew/bot start` | Start the bot once, without watching |
+| `pnpm --filter @reset-crew/bot test` | Run the bot unit tests |
+| `pnpm --filter @reset-crew/bot typecheck` | Type-check `apps/bot` |
+
+Do not commit `.env`, tokens, or client secrets.

@@ -13,7 +13,8 @@
     "typecheck": "pnpm -r --if-present typecheck",
     "build": "pnpm --filter @reset-crew/dashboard build",
     "dev:bot": "pnpm --filter @reset-crew/bot dev",
-    "dev:dashboard": "pnpm --filter @reset-crew/dashboard dev"
+    "dev:dashboard": "pnpm --filter @reset-crew/dashboard dev",
+    "deploy:bot-commands": "pnpm --filter @reset-crew/bot deploy-commands"
   },
   "pnpm": {
     "onlyBuiltDependencies": [

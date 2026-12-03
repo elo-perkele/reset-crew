@@ -55,16 +55,19 @@ To point it at a live tracker, copy `apps/dashboard/.env.example` to `apps/dashb
 
 ### Bot
 
-1. Create a Discord application and bot at the [Discord Developer Portal](https://discord.com/developers/applications). Invite the bot to your server with the `applications.commands` and `bot` scopes.
+The full walkthrough is in [`docs/discord-bot-setup.md`](docs/discord-bot-setup.md). It covers creating the app, inviting the bot into **772 Hackers & Hustlers**, and filling `.env`.
+
+1. Follow that guide (Developer Portal app, bot token, client ID, guild ID, OAuth invite).
 2. Copy `apps/bot/.env.example` to `apps/bot/.env` and fill in `DISCORD_TOKEN`, `DISCORD_CLIENT_ID`, `DISCORD_GUILD_ID`, and `N8N_WEBHOOK_URL`. Never commit `.env`.
 3. Import `n8n/checkin-workflow.json` into n8n, replace the Google Sheets and Discord webhook placeholders, and paste the webhook URL into `.env`.
-4. Start the bot:
+4. Register the slash command and start the bot:
 
 ```bash
+pnpm deploy:bot-commands
 pnpm dev:bot
 ```
 
-The bot registers `/checkin` on the guild at startup. Habits: `sunlight`, `protein-breakfast`, `walk`, `lift`, `lights-out`, plus an optional note.
+The bot also registers `/checkin` on the guild at startup. Habits: `sunlight`, `protein-breakfast`, `walk`, `lift`, `lights-out`, plus an optional note.
 
 ## Open in GitHub Codespaces
 
