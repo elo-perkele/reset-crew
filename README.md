@@ -33,7 +33,7 @@ The SysML v2 textual model lives in [`docs/architecture.sysml`](docs/architectur
 
 ## Quick start
 
-You need Node 20+ and [pnpm](https://pnpm.io) 10. This repo uses pnpm workspaces.
+You need Node 20+ and [pnpm](https://pnpm.io) 9 (this repo pins `pnpm@9.15.9` in `packageManager`). This repo uses pnpm workspaces.
 
 ```bash
 git clone https://github.com/elo-perkele/reset-crew.git
@@ -72,7 +72,7 @@ The bot also registers `/checkin` on the guild at startup. Habits: `sunlight`, `
 ## Open in GitHub Codespaces
 
 1. On the repo page, click **Code → Codespaces → Create codespace on main**.
-2. The [devcontainer](.devcontainer/devcontainer.json) uses Node 20 and runs `pnpm install` after create.
+2. The [devcontainer](.devcontainer/devcontainer.json) uses Node 22. After create, Corepack activates the pinned pnpm and runs `pnpm install`.
 3. Add Codespace secrets for the bot env vars if you want to run `pnpm dev:bot` in the cloud.
 4. Run `pnpm dev:dashboard` and use the forwarded port 5173.
 

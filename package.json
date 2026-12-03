@@ -4,7 +4,7 @@
   "private": true,
   "description": "Discord check-ins, n8n automation, and a React streak dashboard for the Reset Crew habit guide.",
   "type": "module",
-  "packageManager": "pnpm@10.34.6",
+  "packageManager": "pnpm@9.15.9",
   "engines": {
     "node": ">=20"
   },
@@ -15,10 +15,5 @@
     "dev:bot": "pnpm --filter @reset-crew/bot dev",
     "dev:dashboard": "pnpm --filter @reset-crew/dashboard dev",
     "deploy:bot-commands": "pnpm --filter @reset-crew/bot deploy-commands"
-  },
-  "pnpm": {
-    "onlyBuiltDependencies": [
-      "esbuild"
-    ]
   }
 }

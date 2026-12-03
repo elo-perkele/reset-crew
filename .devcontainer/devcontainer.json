@@ -1,7 +1,7 @@
 {
   "name": "Reset Crew",
-  "image": "mcr.microsoft.com/devcontainers/javascript-node:20",
-  "postCreateCommand": "corepack enable && corepack prepare pnpm@10.34.6 --activate && pnpm install",
+  "image": "mcr.microsoft.com/devcontainers/typescript-node:22",
+  "postCreateCommand": "npm uninstall -g pnpm >/dev/null 2>&1 || true; corepack enable && corepack prepare --activate && pnpm install",
   "forwardPorts": [5173],
   "portsAttributes": {
     "5173": {

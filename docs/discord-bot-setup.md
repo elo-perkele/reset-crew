@@ -119,6 +119,10 @@ In Discord, type `/checkin`. You should see habit choices: `sunlight`, `protein-
 
 If `/checkin` does not appear, wait a minute, then try restarting the Discord client. Confirm the Application ID and guild ID in `.env` match the app you invited, and that you authorized the `applications.commands` scope.
 
+## Codespaces troubleshooting
+
+If `pnpm` fails with `ERR_UNKNOWN_BUILTIN_MODULE`, a globally installed pnpm is too new for the container's Node. Run `npx -y pnpm@9 install` (that resolves to the pinned 9.15.9 line), or rebuild the container so Corepack can activate the version in `package.json`.
+
 ## Useful commands
 
 | Command | What it does |
