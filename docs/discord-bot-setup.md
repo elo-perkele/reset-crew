@@ -4,10 +4,59 @@ This walkthrough creates a Discord app, invites the bot into **[772 Hackers & Hu
 
 You need Node 20+, pnpm, and a Discord account that can add bots to that server (owner or a role with **Manage Server**).
 
+## Copy-paste values for the Discord forms
+
+Use these values in the [Developer Portal](https://discord.com/developers/applications) as you follow the steps below.
+
+### New Application popup
+
+- **Name:** `Reset Crew Bot`
+- Then agree to the Developer Terms of Service and click **Create**.
+
+### General Information
+
+- **Description** (copy as-is):
+
+```
+Daily habit check-ins for the 772 Hackers & Hustlers Reset Crew. Use /checkin to log sunlight, protein breakfast, walk, lift, or lights-out and keep your streak going.
+```
+
+- **Tags:** `productivity`, `fitness`, `utility`
+- **App Icon:** optional. If you add one, use a square PNG of at least 512×512 pixels.
+- **Interactions Endpoint URL:** leave blank. This bot uses the gateway, not an HTTP interactions endpoint.
+- **Terms of Service URL** and **Privacy Policy URL:** leave blank, or use `https://github.com/elo-perkele/reset-crew` if a URL is required.
+
+Copy the **Application ID** from this page into `.env` as `DISCORD_CLIENT_ID`.
+
+### Bot page
+
+- **Username:** `Reset Crew Bot`
+- **Public Bot:** OFF
+- **Requires OAuth2 Code Grant:** OFF
+- **Privileged Gateway Intents** (Presence, Server Members, and Message Content): all three OFF
+- Click **Reset Token**, copy the token, and paste it only into `apps/bot/.env` as `DISCORD_TOKEN`. Never commit it, and never paste it into chat or a screenshot.
+
+### Installation page
+
+- **Install Link:** None. Invite the bot with the OAuth2 URL in step 5 instead of a default install link.
+
+### `apps/bot/.env`
+
+After `cp apps/bot/.env.example apps/bot/.env`, fill in:
+
+```
+DISCORD_TOKEN=paste-bot-token-here
+DISCORD_CLIENT_ID=paste-application-id-here
+DISCORD_GUILD_ID=paste-772-server-id-here
+N8N_WEBHOOK_URL=https://example.com/placeholder
+```
+
+`N8N_WEBHOOK_URL` can stay as that placeholder until the n8n workflow is ready. Replace the other three lines with the values you copy from the portal and from the 772 Hackers & Hustlers server ID (step 4).
+
 ## 1. Create the application
 
 1. Open the [Discord Developer Portal](https://discord.com/developers/applications) and click **New Application**.
-2. Name it something like `Reset Crew Check-in`, accept the terms, and create it.
+2. Name it `Reset Crew Bot`, agree to the Developer Terms, and create it.
 
 ## 2. Add a bot and copy the token
 
